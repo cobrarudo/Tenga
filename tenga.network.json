@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "description": "Compare delivered costs. Never place an order."
+  },
+  "max_steps": 5,
+  "tools": [
+    {
+      "name": "buyer",
+      "function": {
+        "description": "Find the cheapest sufficient quantity.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Use the current on-page quotes. For a split order minimize cost over whole bags, charging delivery once per used supplier. For a delivery threshold hold B fixed. Never order anything.",
+      "tools": [
+        "website_compare",
+        "website_split",
+        "website_threshold"
+      ]
+    },
+    {
+      "name": "website_compare",
+      "toolbox": "website_compare"
+    },
+    {
+      "name": "website_split",
+      "toolbox": "website_split"
+    },
+    {
+      "name": "website_threshold",
+      "toolbox": "website_threshold"
+    }
+  ],
+  "llm_config": {
+    "model_name": "tenga-intent-v1"
+  }
+}

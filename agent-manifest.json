@@ -1,0 +1,34 @@
+{
+  "brand": "Tenga",
+  "networks": [
+    {
+      "name": "tenga",
+      "front_man": "buyer",
+      "hocon": "./tenga.network.json",
+      "description": "Compare two delivered prices for whole packages in Tanzania.",
+      "sample_queries": [
+        "Can I split 110 kg?",
+        "Bei gani ni nafuu?",
+        "What delivery fee would tie?"
+      ]
+    }
+  ],
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed"
+  },
+  "runtime": "./runtime.js",
+  "llm_router": {
+    "base_url": "browser://tenga",
+    "mock": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./quotes.js",
+    "agentTools": [
+      "compare",
+      "split",
+      "threshold"
+    ]
+  }
+}
